@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inner Press — A Personal Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300;1,8..60,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg:        #f7f4ef;
+      --bg-card:   #ffffff;
+      --bg-hero:   #1a1612;
+      --ink:       #0f0d0b;
+      --ink-muted: #3d3830;
+      --ink-faint: #857f78;
+      --accent:    #c0392b;
+      --accent-2:  #e8703a;
+      --border:    #e2ddd8;
+      --tag-bg:    #f0ece6;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'Source Serif 4', Georgia, serif;
+      --font-mono:    'DM Mono', monospace;
+      --radius: 3px;
+      --transition: 0.2s ease;
+    }
+    [data-theme="dark"] {
+      --bg:        #141210;
+      --bg-card:   #1e1b18;
+      --bg-hero:   #0d0b09;
+      --ink:       #ede9e3;
+      --ink-muted: #9a948d;
+      --ink-faint: #5a5550;
+      --accent:    #e05c4b;
+      --accent-2:  #f08050;
+      --border:    #2e2b27;
+      --tag-bg:    #272320;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background: var(--bg); color: var(--ink); font-size: 18px; line-height: 1.7; transition: background var(--transition), color var(--transition); }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font: inherit; border: none; background: none; }
+
+    /* HEADER */
+    .site-header { position: sticky; top: 0; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--border); transition: background var(--transition); }
+    .header-inner { max-width: 860px; margin: 0 auto; padding: 0 24px; height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .site-logo { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--ink); }
+    .site-logo span { color: var(--accent); }
+    .header-nav { display: flex; align-items: center; gap: 8px; }
+    .nav-link { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); padding: 6px 12px; border-radius: var(--radius); transition: color var(--transition), background var(--transition); }
+    .nav-link:hover { color: var(--ink); background: var(--tag-bg); }
+    .nav-link.active { color: var(--accent); }
+    .theme-toggle { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--ink-muted); transition: color var(--transition), background var(--transition); }
+    .theme-toggle:hover { color: var(--ink); background: var(--tag-bg); }
+    .theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* PAGES */
+    .page { display: none; animation: fadeUp 0.35s ease both; }
+    .page.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* HERO */
+    .hero { background: var(--bg-hero); color: #ede9e3; padding: 80px 24px 72px; text-align: center; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 120%, #c0392b22, transparent); pointer-events: none; }
+    .hero-eyebrow { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(2.4rem, 6vw, 3.8rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 20px; color: #f5f0eb; }
+    .hero h1 em { font-style: italic; color: var(--accent-2); }
+    .hero-sub { font-size: 1.05rem; color: #9a948d; max-width: 480px; margin: 0 auto 36px; font-weight: 300; }
+    .hero-subscribe { display: flex; gap: 8px; max-width: 400px; margin: 0 auto; }
+    .hero-subscribe input { flex: 1; padding: 12px 16px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius); color: #ede9e3; font-family: var(--font-body); font-size: 0.95rem; outline: none; transition: border-color var(--transition); }
+    .hero-subscribe input::placeholder { color: #6b6560; }
+    .hero-subscribe input:focus { border-color: var(--accent); }
+    .btn-subscribe { padding: 12px 20px; background: var(--accent); color: #fff; border-radius: var(--radius); font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; transition: background var(--transition), transform var(--transition); }
+    .btn-subscribe:hover { background: #a93226; transform: translateY(-1px); }
+
+    /* FILTER */
+    .filter-bar { max-width: 860px; margin: 0 auto; padding: 28px 24px 0; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .filter-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); margin-right: 4px; }
+    .filter-btn { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.05em; padding: 5px 14px; border-radius: 20px; border: 1px solid var(--border); color: var(--ink-muted); background: var(--bg-card); transition: all var(--transition); }
+    .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* POST LIST */
+    .post-list { max-width: 860px; margin: 0 auto; padding: 28px 24px 80px; }
+    .post-divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+    .post-card { display: grid; grid-template-columns: 1fr auto; gap: 20px 32px; align-items: start; padding: 32px 0; cursor: pointer; transition: opacity var(--transition); }
+    .post-card:hover { opacity: 0.8; }
+    .post-card:hover .post-title { color: var(--accent); }
+    .post-meta-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .post-tag { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; background: var(--tag-bg); color: var(--accent); }
+    .post-date { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-faint); }
+    .post-read-time { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-faint); }
+    .post-title { font-family: var(--font-display); font-size: clamp(1.25rem, 3vw, 1.6rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 10px; transition: color var(--transition); }
+    .post-excerpt { font-size: 0.95rem; color: var(--ink-muted); line-height: 1.65; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .post-footer { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
+    .post-action { display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-faint); transition: color var(--transition); }
+    .post-action:hover { color: var(--accent); }
+    .post-action svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .post-action.liked { color: var(--accent); }
+    .post-action.liked svg { fill: var(--accent); }
+    .post-thumbnail { width: 120px; height: 90px; border-radius: var(--radius); background: var(--tag-bg); overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
+
+    /* ARTICLE */
+    .article-header { max-width: 680px; margin: 0 auto; padding: 56px 24px 32px; }
+    .article-back { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 36px; transition: color var(--transition); }
+    .article-back:hover { color: var(--accent); }
+    .article-back svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .article-tag { display: inline-block; margin-bottom: 16px; }
+    .article-title { font-family: var(--font-display); font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 20px; }
+    .article-byline { display: flex; align-items: center; gap: 16px; padding: 20px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 48px; }
+    .author-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--bg-hero); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .author-name { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; }
+    .author-meta { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-faint); margin-top: 2px; }
+    .article-actions-top { margin-left: auto; display: flex; gap: 8px; }
+    .icon-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--ink-muted); border: 1px solid var(--border); transition: all var(--transition); }
+    .icon-btn:hover { color: var(--accent); border-color: var(--accent); }
+    .icon-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .article-body { max-width: 680px; margin: 0 auto; padding: 0 24px 80px; font-size: 1.05rem; line-height: 1.85; }
+    .article-body p { margin-bottom: 1.6em; }
+    .article-body h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; margin: 2.4em 0 0.8em; }
+    .article-body blockquote { border-left: 3px solid var(--accent); margin: 2em 0; padding: 4px 0 4px 24px; font-style: italic; font-size: 1.1rem; color: var(--ink-muted); }
+    .article-body hr { border: none; text-align: center; margin: 2.5em 0; color: var(--ink-faint); }
+    .article-body hr::before { content: '· · ·'; letter-spacing: 0.4em; font-size: 1.1rem; }
+    .article-footer { max-width: 680px; margin: 0 auto; padding: 32px 24px 80px; border-top: 1px solid var(--border); }
+    .article-footer-actions { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; }
+    .btn-like { display: flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 24px; border: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); transition: all var(--transition); }
+    .btn-like:hover, .btn-like.liked { border-color: var(--accent); color: var(--accent); background: #c0392b12; }
+    .btn-like svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .btn-like.liked svg { fill: var(--accent); }
+    .btn-share { display: flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 24px; border: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); transition: all var(--transition); }
+    .btn-share:hover { border-color: var(--ink-muted); color: var(--ink); }
+    .btn-share svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .more-posts h2 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; margin-bottom: 20px; }
+    .more-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .more-card { padding: 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; transition: all var(--transition); }
+    .more-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .more-card .post-tag { display: inline-block; margin-bottom: 8px; }
+    .more-card .post-title { font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.3; }
+
+    /* SHARE POPUP */
+    .share-popup { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 28px 32px; z-index: 200; min-width: 300px; box-shadow: 0 16px 48px rgba(0,0,0,0.2); }
+    .share-popup.open { display: block; }
+    .share-overlay { display: none; position: fixed; inset: 0; z-index: 199; }
+    .share-overlay.open { display: block; }
+    .share-popup h3 { font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 20px; }
+    .share-options { display: flex; flex-direction: column; gap: 10px; }
+    .share-option { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--radius); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted); transition: all var(--transition); }
+    .share-option:hover { border-color: var(--accent); color: var(--ink); background: var(--tag-bg); }
+    .share-option svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    /* ABOUT */
+    .about-page { max-width: 640px; margin: 0 auto; padding: 64px 24px 80px; }
+    .about-hero { text-align: center; margin-bottom: 56px; }
+    .about-avatar { width: 88px; height: 88px; border-radius: 50%; background: var(--bg-hero); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 2.4rem; border: 3px solid var(--border); }
+    .about-name { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .about-tagline { font-size: 1rem; color: var(--ink-muted); font-style: italic; }
+    .about-divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+    .about-body p { margin-bottom: 1.4em; font-size: 1rem; line-height: 1.8; color: var(--ink-muted); }
+    .about-body p strong { color: var(--ink); font-weight: 600; }
+    .about-subscribe-cta { margin-top: 48px; padding: 32px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; text-align: center; }
+    .about-subscribe-cta h3 { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 10px; }
+    .about-subscribe-cta p { font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 20px; }
+    .subscribe-row { display: flex; gap: 8px; }
+    .subscribe-row input { flex: 1; padding: 11px 14px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); color: var(--ink); font-family: var(--font-body); font-size: 0.95rem; outline: none; transition: border-color var(--transition); }
+    .subscribe-row input:focus { border-color: var(--accent); }
+
+    @media (max-width: 600px) {
+      .post-card { grid-template-columns: 1fr; }
+      .post-thumbnail { width: 100%; height: 160px; order: -1; font-size: 3.5rem; }
+      .hero-subscribe, .subscribe-row { flex-direction: column; }
+      .more-grid { grid-template-columns: 1fr; }
+      .header-nav .nav-link { display: none; }
+      .header-nav .nav-link:last-of-type { display: inline-flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- ✏️ BLOG NAME: edit the text between the tags -->
+      <a class="site-logo" href="#" onclick="showPage('home');return false;">Inner<span>Press</span></a>
+      <nav class="header-nav">
+        <a class="nav-link active" href="#" data-page="home" onclick="showPage('home');return false;">Writing</a>
+        <a class="nav-link" href="#" data-page="about" onclick="showPage('about');return false;">About</a>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  HOME PAGE                                             -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-home" class="page active">
+
+    <!-- ✏️ HERO: edit the three lines below -->
+    <section class="hero">
+      <p class="hero-eyebrow">Independent Writing</p>
+      <h1>Words from<br><em>Inner Press</em></h1>
+      <p class="hero-sub">Your short blog description. One or two sentences about what you write.</p>
+      <div class="hero-subscribe">
+        <input type="email" placeholder="your@email.com" aria-label="Email address" />
+        <button class="btn-subscribe">Subscribe</button>
+      </div>
+    </section>
+
+    <!--
+      ✏️ FILTER BUTTONS
+      Add one button per tag you use in your posts.
+      The value inside filterPosts('...') must exactly match the tag field in your post.
+      Example: <button class="filter-btn" onclick="filterPosts('travel', this)">Travel</button>
+    -->
+    <div class="filter-bar">
+      <span class="filter-label">Filter:</span>
+      <button class="filter-btn active" onclick="filterPosts('all', this)">All</button>
+      <!-- Add your tag filter buttons here -->
+    </div>
+
+    <main class="post-list" id="post-list" aria-label="Articles"></main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  ARTICLE PAGE — auto-populated, do not edit            -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-article" class="page">
+    <div class="article-header">
+      <a class="article-back" href="#" onclick="showPage('home');return false;">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        All posts
+      </a>
+      <span class="post-tag article-tag" id="art-tag"></span>
+      <h1 class="article-title" id="art-title"></h1>
+      <div class="article-byline">
+        <div class="author-avatar">✍️</div>
+        <div>
+          <div class="author-name" id="art-author"></div>
+          <div class="author-meta" id="art-meta"></div>
+        </div>
+        <div class="article-actions-top">
+          <button class="icon-btn" onclick="openShare()" aria-label="Share">
+            <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <article class="article-body" id="art-body"></article>
+    <div class="article-footer">
+      <div class="article-footer-actions">
+        <button class="btn-like" id="btn-like" onclick="toggleLike()">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span id="like-count">0</span> Likes
+        </button>
+        <button class="btn-share" onclick="openShare()">
+          <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Share
+        </button>
+      </div>
+      <div class="more-posts">
+        <h2>More to read</h2>
+        <div class="more-grid" id="more-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  ABOUT PAGE                                            -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="page-about" class="page">
+    <div class="about-page">
+      <div class="about-hero">
+        <!-- ✏️ Replace the emoji below with an <img> tag if you have a photo -->
+        <div class="about-avatar">✍️</div>
+        <!-- ✏️ Your name -->
+        <h1 class="about-name">Your Name</h1>
+        <!-- ✏️ One-line tagline -->
+        <p class="about-tagline">Your tagline here</p>
+      </div>
+      <hr class="about-divider" />
+      <!-- ✏️ Replace the paragraphs below with your own bio -->
+      <div class="about-body">
+        <p><strong>Welcome.</strong> Write a short intro about yourself and what this blog is about.</p>
+        <p>Add more paragraphs as needed — your background, what you care about, why you write.</p>
+      </div>
+      <div class="about-subscribe-cta">
+        <h3>Get new posts by email</h3>
+        <p>No spam. Just writing, when it's ready.</p>
+        <div class="subscribe-row">
+          <input type="email" placeholder="your@email.com" aria-label="Email address" />
+          <button class="btn-subscribe">Subscribe</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHARE POPUP -->
+  <div class="share-overlay" id="share-overlay" onclick="closeShare()"></div>
+  <div class="share-popup" id="share-popup">
+    <h3>Share this post</h3>
+    <div class="share-options">
+      <button class="share-option" onclick="copyLink()">
+        <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span id="copy-btn-text">Copy link</span>
+      </button>
+      <button class="share-option" onclick="shareTwitter()">
+        <svg viewBox="0 0 24 24"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+        Share on X (Twitter)
+      </button>
+      <button class="share-option" onclick="shareEmail()">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Send by email
+      </button>
+    </div>
+  </div>
+
+  <script>
+  // ════════════════════════════════════════════════════════════
+  //  ✏️  YOUR POSTS
+  //  Add each article as an object inside the POSTS array below.
+  //  Keep the newest post FIRST (at the top of the list).
+  // ════════════════════════════════════════════════════════════
+  //
+  //  FIELDS:
+  //    id        → unique number, count up from 1
+  //    title     → your post title
+  //    excerpt   → 1–2 sentence preview shown on the home page
+  //    tag       → short category label, e.g. "essay" or "travel"
+  //                (add a matching filter button in the HTML above)
+  //    date      → display date, e.g. "March 17, 2026"
+  //    readTime  → e.g. "6 min read"
+  //    likes     → starting like count (use 0)
+  //    emoji     → one emoji used as the post thumbnail
+  //    body      → your full article as HTML (see tags below)
+  //
+  //  BODY HTML TAGS:
+  //    Paragraph   →  <p>Text here.</p>
+  //    Subheading  →  <h2>Section title</h2>
+  //    Pull quote  →  <blockquote>A key line.</blockquote>
+  //    Divider     →  <hr/>
+  //    Bold        →  <strong>word</strong>
+  //    Italic      →  <em>word</em>
+  //
+  //  HOW TO ADD A POST:
+  //    1. Copy the template block below (from { to },)
+  //    2. Paste it at the very top of the POSTS array
+  //    3. Fill in each field
+  //    4. Save the file and refresh your browser
+  //
+  // ════════════════════════════════════════════════════════════
+
+  const POSTS = [
+
+    // ── TEMPLATE: copy from here ─────────────────────────────
+    {
+      id: 1,
+      title: "Your Post Title",
+      excerpt: "A one or two sentence preview of your article. This shows on the home page.",
+      tag: "essay",
+      date: "March 17, 2026",
+      readTime: "5 min read",
+      likes: 0,
+      emoji: "✍️",
+      body: `
+        <p>Your first paragraph goes here.</p>
+
+        <p>Each paragraph gets its own p tags.</p>
+
+        <h2>Subheading Example</h2>
+
+        <p>Text under a subheading.</p>
+
+        <blockquote>A pull quote or key line from the piece.</blockquote>
+
+        <p>More text.</p>
+
+        <hr/>
+
+        <p>Text after a section break.</p>
+      `
+    },
+    // ── copy to here ─────────────────────────────────────────
+
+  ];
+
+  // ════════════════════════════════════════════════════════════
+  //  Everything below runs the blog — no need to touch it
+  // ════════════════════════════════════════════════════════════
+
+  let currentPost = null;
+  let likedPosts = new Set();
+
+  function renderPostList(filter = 'all') {
+    const list = document.getElementById('post-list');
+    const filtered = filter === 'all' ? POSTS : POSTS.filter(p => p.tag === filter);
+    if (filtered.length === 0) {
+      list.innerHTML = '<p style="padding:40px 0;color:var(--ink-faint);font-family:var(--font-mono);font-size:0.85rem;">No posts yet.</p>';
+      return;
+    }
+    list.innerHTML = filtered.map((post, i) => `
+      ${i > 0 ? '<hr class="post-divider" />' : ''}
+      <article class="post-card" onclick="openPost(${post.id})" role="button" tabindex="0" aria-label="Read: ${post.title}">
+        <div>
+          <div class="post-meta-top">
+            <span class="post-tag">${post.tag}</span>
+            <span class="post-date">${post.date}</span>
+            <span class="post-read-time">${post.readTime}</span>
+          </div>
+          <h2 class="post-title">${post.title}</h2>
+          <p class="post-excerpt">${post.excerpt}</p>
+          <div class="post-footer">
+            <span class="post-action ${likedPosts.has(post.id) ? 'liked' : ''}">
+              <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              ${post.likes + (likedPosts.has(post.id) ? 1 : 0)}
+            </span>
+            <span class="post-action">
+              <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              Share
+            </span>
+          </div>
+        </div>
+        <div class="post-thumbnail" aria-hidden="true">${post.emoji}</div>
+      </article>
+    `).join('');
+  }
+
+  function filterPosts(tag, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderPostList(tag);
+  }
+
+  function openPost(id) {
+    const post = POSTS.find(p => p.id === id);
+    if (!post) return;
+    currentPost = post;
+    document.getElementById('art-tag').textContent = post.tag;
+    document.getElementById('art-title').textContent = post.title;
+    document.getElementById('art-author').textContent = document.querySelector('.site-logo').textContent;
+    document.getElementById('art-meta').textContent = `${post.date} · ${post.readTime}`;
+    document.getElementById('art-body').innerHTML = post.body;
+    document.getElementById('like-count').textContent = post.likes + (likedPosts.has(post.id) ? 1 : 0);
+    document.getElementById('btn-like').classList.toggle('liked', likedPosts.has(post.id));
+    const others = POSTS.filter(p => p.id !== id).slice(0, 2);
+    document.getElementById('more-grid').innerHTML = others.map(p => `
+      <div class="more-card" onclick="openPost(${p.id})">
+        <span class="post-tag">${p.tag}</span>
+        <p class="post-title">${p.title}</p>
+      </div>
+    `).join('');
+    showPage('article');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleLike() {
+    if (!currentPost) return;
+    const btn = document.getElementById('btn-like');
+    const countEl = document.getElementById('like-count');
+    if (likedPosts.has(currentPost.id)) {
+      likedPosts.delete(currentPost.id);
+      btn.classList.remove('liked');
+      countEl.textContent = currentPost.likes;
+    } else {
+      likedPosts.add(currentPost.id);
+      btn.classList.add('liked');
+      countEl.textContent = currentPost.likes + 1;
+    }
+    renderPostList();
+  }
+
+  function openShare() { document.getElementById('share-popup').classList.add('open'); document.getElementById('share-overlay').classList.add('open'); }
+  function closeShare() { document.getElementById('share-popup').classList.remove('open'); document.getElementById('share-overlay').classList.remove('open'); }
+  function copyLink() {
+    navigator.clipboard.writeText(window.location.href).catch(() => {});
+    const el = document.getElementById('copy-btn-text');
+    el.textContent = 'Copied!';
+    setTimeout(() => { el.textContent = 'Copy link'; closeShare(); }, 1500);
+  }
+  function shareTwitter() {
+    const text = currentPost ? encodeURIComponent(currentPost.title) : '';
+    window.open(`https://twitter.com/intent/tweet?text=${text}&url=${encodeURIComponent(window.location.href)}`, '_blank');
+    closeShare();
+  }
+  function shareEmail() {
+    const subject = currentPost ? encodeURIComponent(currentPost.title) : '';
+    window.open(`mailto:?subject=${subject}&body=${encodeURIComponent(window.location.href)}`);
+    closeShare();
+  }
+
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    document.querySelectorAll('.nav-link').forEach(l => {
+      l.classList.toggle('active', l.dataset.page === name || (name === 'article' && l.dataset.page === 'home'));
+    });
+    if (name !== 'article') window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleTheme() {
+    const html = document.documentElement;
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    document.querySelector('.icon-sun').style.display = isDark ? '' : 'none';
+    document.querySelector('.icon-moon').style.display = isDark ? 'none' : '';
+    localStorage.setItem('theme', isDark ? 'light' : 'dark');
+  }
+
+  (function init() {
+    const saved = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    if (saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.querySelector('.icon-sun').style.display = 'none';
+      document.querySelector('.icon-moon').style.display = '';
+    }
+    renderPostList();
+  })();
+  </script>
+</body>
+</html>
